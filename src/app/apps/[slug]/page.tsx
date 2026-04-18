@@ -31,6 +31,18 @@ export default function AppPage({ params }: { params: { slug: string } }) {
         </div>
         <p className="app-summary">{app.longDescription}</p>
 
+        {app.url && (
+          <a
+            href={app.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            style={{ marginTop: 24 }}
+          >
+            Open App &rarr;
+          </a>
+        )}
+
         {app.googleOAuth && (
           <div className="scope-block">
             <h2><span className="g-dot" /> Google API data usage</h2>

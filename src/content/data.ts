@@ -67,7 +67,7 @@ export const APPS = [
       "Streamlines audit request workflows for accounting and compliance teams.",
     longDescription:
       "A web application that automates the creation and management of audit request documents. Built to reduce manual overhead for accounting teams handling recurring audit cycles. Generates structured requests, tracks status, and maintains a clean audit trail.",
-    url: null,
+    url: "https://audit-request-generator.vercel.app",
     internal: true,
     googleOAuth: false,
     scopes: [] as string[],
@@ -79,7 +79,7 @@ export const APPS = [
       "AI-powered meeting intelligence and planning for the YAMU Media team.",
     longDescription:
       "An internal planning tool that integrates AI-powered meeting transcription and analysis with project planning workflows. Processes meeting recordings, extracts action items, and surfaces insights to keep the YAMU Media team aligned and moving forward.",
-    url: null,
+    url: "https://yamu-planning-hub.vercel.app",
     internal: true,
     googleOAuth: true,
     scopes: ["Google Calendar (read/write)", "Gmail (read-only)"],
