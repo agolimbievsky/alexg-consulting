@@ -33,7 +33,7 @@ export default function Footer() {
             <h4>Connect</h4>
             <a href="https://www.linkedin.com/in/alexgolimbievsky/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Book a call</a>
-            <a href="mailto:alex@alexg.consulting">alex@alexg.consulting</a>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Schedule a call</a>
           </div>
         </div>
         <div className="footer-bot">
