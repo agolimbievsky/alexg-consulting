@@ -1,46 +1,44 @@
 import Link from "next/link";
+import { CALENDLY } from "@/content/data";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-dark text-white">
-      <div className="mx-auto max-w-[1200px] px-6 py-12">
-        <div className="flex flex-col md:flex-row justify-between gap-8">
-          <div>
-            <p className="font-heading text-lg font-semibold tracking-wide">
-              ALEX GOLIMBIEVSKY
-            </p>
-            <p className="text-sm text-white/60 mt-1">
-              Coach. Consultant. Operator. Builder.
-            </p>
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <div className="name">
+              ALEX
+              <span style={{ display: "inline-block", width: 6, height: 6, background: "var(--gold)", borderRadius: "50%", margin: "0 10px 2px" }} />
+              GOLIMBIEVSKY
+            </div>
+            <div className="tag">
+              Coach. Consultant. Operator. Builder. Based in the U.S., working with founders everywhere.
+            </div>
           </div>
-
-          <div className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/70">
-            <Link href="/apps" className="hover:text-white transition-colors">
-              Apps
-            </Link>
-            <Link
-              href="/privacy"
-              className="hover:text-white transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms of Service
-            </Link>
-            <a
-              href="https://www.linkedin.com/in/alexgolimbievsky/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              LinkedIn
-            </a>
+          <div className="footer-col">
+            <h4>Work</h4>
+            <a href="https://www.exitstudio.vc" target="_blank" rel="noopener noreferrer">ExitStudio</a>
+            <a href="https://www.yamumedia.com" target="_blank" rel="noopener noreferrer">YAMU Media</a>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Coaching &amp; Consulting</a>
+          </div>
+          <div className="footer-col">
+            <h4>Site</h4>
+            <Link href="#about">About</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms of Service</Link>
+            <Link href="/apps">Apps &amp; Tools</Link>
+          </div>
+          <div className="footer-col">
+            <h4>Connect</h4>
+            <a href="https://www.linkedin.com/in/alexgolimbievsky/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer">Book a call</a>
+            <a href="mailto:alex@alexg.consulting">alex@alexg.consulting</a>
           </div>
         </div>
-
-        <div className="mt-8 pt-8 border-t border-white/10 text-sm text-white/40">
-          &copy; {new Date().getFullYear()} Catalyst Consulting LLC. All rights
-          reserved.
+        <div className="footer-bot">
+          <div>&copy; {new Date().getFullYear()} Catalyst Consulting LLC. All rights reserved.</div>
+          <div>Built on Next.js. Hosted on Vercel.</div>
         </div>
       </div>
     </footer>

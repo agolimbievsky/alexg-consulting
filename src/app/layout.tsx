@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sora, Inter } from "next/font/google";
+import { Sora, Inter, Fraunces } from "next/font/google";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -18,10 +18,18 @@ const inter = Inter({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Alex Golimbievsky | Coach, Consultant, Operator, Builder",
+  title: "Alex Golimbievsky | Coach. Consultant. Operator. Builder.",
   description:
-    "Partner at ExitStudio and YAMU Media. I help founders and operators scale through performance marketing, venture partnerships, and hands-on advisory.",
+    "Partner at ExitStudio and YAMU Media. Independent advisor to founders and operators.",
 };
 
 export default function RootLayout({
@@ -30,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
+    <html lang="en" className={`${sora.variable} ${inter.variable} ${fraunces.variable}`}>
       <body className="min-h-screen antialiased">
         <Navigation />
         <main>{children}</main>

@@ -5,217 +5,72 @@ export const metadata = {
   description: "Privacy policy for alexg.consulting and associated tools.",
 };
 
+const sections = [
+  { id: "intro", h: "1. Introduction" },
+  { id: "info", h: "2. Information We Collect" },
+  { id: "use", h: "3. How We Use Information" },
+  { id: "share", h: "4. Sharing & Disclosure" },
+  { id: "google", h: "5. Google API Services User Data" },
+  { id: "rights", h: "6. Your Rights & Choices" },
+  { id: "security", h: "7. Security" },
+  { id: "changes", h: "8. Changes to This Policy" },
+  { id: "contact", h: "9. Contact" },
+];
+
 export default function PrivacyPage() {
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-[800px] px-6 py-20">
-        <h1 className="font-heading text-navy font-bold text-3xl md:text-4xl">
-          Privacy Policy
-        </h1>
-        <p className="mt-2 text-text-secondary text-sm">
-          Effective Date: April 18, 2026
-        </p>
-
-        <div className="mt-10 space-y-8 text-navy leading-relaxed">
+    <section className="section-white legal">
+      <div className="wrap" style={{ paddingTop: 80, paddingBottom: 96 }}>
+        <div className="legal-grid">
           <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              1. Information We Collect
-            </h2>
-            <p className="text-text-secondary">
-              We collect personal information (name, email, phone number, and
-              business details) when you opt-in to learn more, schedule a
-              consultation, or download resources. We also gather analytics data
-              through cookies and tracking pixels.
-            </p>
-          </div>
+            <span className="label">Legal</span>
+            <h1 style={{ marginTop: 12 }}>Privacy Policy</h1>
+            <div className="effective">Effective: April 18, 2026 &middot; Catalyst Consulting LLC</div>
 
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              2. How We Use Your Information
-            </h2>
-            <p className="text-text-secondary">
-              We use your personal data to respond to inquiries, provide
-              requested content or consultations, send marketing communications
-              (email, text), improve our website&apos;s performance, and
-              maintain internal records.
-            </p>
-          </div>
+            <h2 id="intro">1. Introduction</h2>
+            <p>This Privacy Policy explains how Catalyst Consulting LLC (&ldquo;we,&rdquo; &ldquo;us&rdquo;) collects, uses, and protects information in connection with alexg.consulting and the internal tools listed at <Link href="/apps">/apps</Link>.</p>
 
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              3. Cookies and Tracking Technologies
-            </h2>
-            <p className="text-text-secondary">
-              We use cookies, tracking pixels, and analytics tools to understand
-              user behavior, improve user experience, and tailor marketing
-              efforts. You can adjust your browser settings to limit cookies if
-              desired.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              4. Data Sharing
-            </h2>
-            <p className="text-text-secondary">
-              We sync collected data with our internal CRM and analytics
-              platforms. We do not sell or share personal data with third parties
-              for their own marketing.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              5. Google API Services User Data
-            </h2>
-            <p className="text-text-secondary">
-              Some tools and applications listed on this website (see{" "}
-              <Link
-                href="/apps"
-                className="text-navy-light hover:text-navy underline"
-              >
-                Apps &amp; Tools
-              </Link>
-              ) use Google OAuth to authenticate and access Google services on
-              behalf of authorized users. Specifically:
-            </p>
-            <ul className="mt-3 space-y-2 text-text-secondary">
-              <li className="flex items-start gap-2">
-                <span className="text-gold mt-1">&#9679;</span>
-                <span>
-                  <strong>YAMU Planning Hub</strong> accesses Google Calendar
-                  (read/write) and Gmail (read-only) to process meeting
-                  intelligence and planning workflows.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-gold mt-1">&#9679;</span>
-                <span>
-                  <strong>Alex&apos;s EA</strong> accesses Gmail (read and
-                  send), Google Calendar (read/write), and Google Drive
-                  (read-only) to provide executive assistant services including
-                  email triage, calendar management, and prioritized briefings.
-                </span>
-              </li>
+            <h2 id="info">2. Information We Collect</h2>
+            <ul>
+              <li>Contact information you submit (e.g. booking a call).</li>
+              <li>Standard web analytics (page views, referrer, browser).</li>
+              <li>For authorized users of our internal tools, data you expressly authorize via Google OAuth (see Section 5).</li>
             </ul>
-            <div className="mt-4 space-y-2 text-text-secondary">
-              <p>
-                Data accessed through Google APIs is used solely for the stated
-                purpose of each application and is not shared with third
-                parties.
-              </p>
-              <p>
-                Data is processed in real-time and is not stored beyond the
-                active session unless explicitly stated in the application&apos;s
-                description.
-              </p>
-              <p>
-                You can revoke access at any time through your{" "}
-                <a
-                  href="https://myaccount.google.com/permissions"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-navy-light hover:text-navy underline"
-                >
-                  Google Account settings
-                </a>
-                .
-              </p>
-              <p>
-                This application&apos;s use and transfer of information received
-                from Google APIs adheres to the{" "}
-                <a
-                  href="https://developers.google.com/terms/api-services-user-data-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-navy-light hover:text-navy underline"
-                >
-                  Google API Services User Data Policy
-                </a>
-                , including the Limited Use requirements.
-              </p>
-            </div>
+
+            <h2 id="use">3. How We Use Information</h2>
+            <p>We use information only to operate the site, respond to inquiries, and deliver the specific functionality of the internal tools you use. We do not sell personal data.</p>
+
+            <h2 id="share">4. Sharing &amp; Disclosure</h2>
+            <p>We share information only with infrastructure providers required to operate the site (e.g. hosting, analytics), and only as required by law. We do not share data with advertising networks or data brokers.</p>
+
+            <h2 id="google">5. Google API Services User Data</h2>
+            <p>Certain internal tools listed at <Link href="/apps">/apps</Link> use Google OAuth to access a user&rsquo;s Google services. Our use of data received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+            <ul>
+              <li><strong>Scope:</strong> data is accessed only within the scopes declared for each app (see each app&rsquo;s detail page).</li>
+              <li><strong>Use:</strong> data is used solely to provide the user-facing features described for that app.</li>
+              <li><strong>Retention:</strong> data is processed in session; we do not store Google user data beyond what is required to deliver the feature.</li>
+              <li><strong>Third parties:</strong> we do not transfer Google user data to third parties except as necessary to provide or improve user-facing features, comply with law, or as part of a merger with prior notice.</li>
+              <li><strong>Humans:</strong> no human at Catalyst Consulting LLC reads Google user data except with the user&rsquo;s explicit consent, for security, or where required by law.</li>
+              <li><strong>Revocation:</strong> users may revoke access at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions</a>.</li>
+            </ul>
+
+            <h2 id="rights">6. Your Rights &amp; Choices</h2>
+            <p>You may request access to, correction of, or deletion of your personal information by contacting us at the address below.</p>
+
+            <h2 id="security">7. Security</h2>
+            <p>We use reasonable technical and administrative safeguards. No system is perfectly secure, and we cannot guarantee absolute security.</p>
+
+            <h2 id="changes">8. Changes to This Policy</h2>
+            <p>We may update this Policy from time to time. Material changes will be posted on this page with an updated effective date.</p>
+
+            <h2 id="contact">9. Contact</h2>
+            <p>Catalyst Consulting LLC &middot; Oklahoma &middot; <a href="mailto:alex@alexg.consulting">alex@alexg.consulting</a></p>
           </div>
 
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              6. Your California Privacy Rights (CCPA)
-            </h2>
-            <p className="text-text-secondary">
-              If you are a California resident, you have rights to: request
-              disclosure of personal data we hold, request deletion of your
-              personal data, and opt out of the sale of personal data (we do not
-              sell data). To exercise these rights, contact us at the
-              information below.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              7. Data Retention and Security
-            </h2>
-            <p className="text-text-secondary">
-              We keep personal data only as long as necessary for the purposes
-              described, or as required by law. We implement reasonable security
-              measures to protect against unauthorized access, use, or
-              disclosure.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              8. Marketing and Communications
-            </h2>
-            <p className="text-text-secondary">
-              We only send marketing emails and text messages if you opt in.
-              You may unsubscribe from emails by clicking the link provided, or
-              stop text messages by replying &quot;STOP.&quot;
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              9. Access, Correction, and Deletion
-            </h2>
-            <p className="text-text-secondary">
-              You can request to access, correct, or delete your personal
-              information at any time.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              10. No Minors
-            </h2>
-            <p className="text-text-secondary">
-              Our services are intended for individuals 18 and older. We do not
-              knowingly collect personal information from minors.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              11. Changes to This Policy
-            </h2>
-            <p className="text-text-secondary">
-              We may update this Privacy Policy periodically. Changes will be
-              posted here, and continued use of our website after updates are
-              posted constitutes acceptance of the revised Policy.
-            </p>
-          </div>
-
-          <div className="pt-4 border-t border-border">
-            <h2 className="font-heading font-semibold text-xl mb-3">
-              Contact
-            </h2>
-            <p className="text-text-secondary">
-              Alex Golimbievsky
-              <br />
-              Catalyst Consulting LLC
-              <br />
-              alex@alexg.consulting
-            </p>
-          </div>
+          <aside className="toc">
+            <h5>On this page</h5>
+            {sections.map((s) => <a key={s.id} href={`#${s.id}`}>{s.h}</a>)}
+          </aside>
         </div>
       </div>
     </section>

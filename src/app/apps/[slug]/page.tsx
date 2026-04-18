@@ -1,118 +1,56 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { apps } from "@/content/apps";
+import { APPS } from "@/content/data";
 
 export function generateStaticParams() {
-  return apps.map((app) => ({ slug: app.slug }));
+  return APPS.map((app) => ({ slug: app.slug }));
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
-  const app = apps.find((a) => a.slug === params.slug);
+  const app = APPS.find((a) => a.slug === params.slug);
   if (!app) return {};
   return {
     title: `${app.name} | Alex Golimbievsky`,
     description: app.description,
+    robots: "noindex,follow",
   };
 }
 
 export default function AppPage({ params }: { params: { slug: string } }) {
-  const app = apps.find((a) => a.slug === params.slug);
+  const app = APPS.find((a) => a.slug === params.slug);
   if (!app) notFound();
 
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-[800px] px-6 py-20">
-        <Link
-          href="/apps"
-          className="text-sm text-text-secondary hover:text-navy transition-colors"
-        >
-          &larr; All Apps
-        </Link>
-
-        <h1 className="mt-6 font-heading text-navy font-bold text-3xl md:text-4xl">
-          {app.name}
-        </h1>
-
-        <div className="mt-2 flex gap-2">
-          {app.internal && (
-            <span className="text-xs font-medium text-text-secondary bg-bg-alt px-3 py-1 rounded-full">
-              Internal Tool
-            </span>
-          )}
-          {app.googleOAuth && (
-            <span className="text-xs font-medium text-navy-light bg-bg-alt px-3 py-1 rounded-full">
-              Google OAuth
-            </span>
-          )}
+    <section className="section-white">
+      <div className="wrap-narrow app-detail" style={{ paddingTop: 80, paddingBottom: 96 }}>
+        <Link href="/apps" className="back-link">&larr; All apps</Link>
+        <h1>{app.name}</h1>
+        <div className="chips" style={{ marginTop: 14, display: "flex", gap: 6 }}>
+          {app.internal && <span className="chip chip-internal">Internal Tool</span>}
+          {app.googleOAuth && <span className="chip chip-oauth">Google OAuth</span>}
         </div>
-
-        <p className="mt-8 text-text-secondary leading-relaxed text-lg">
-          {app.longDescription}
-        </p>
-
-        {app.url && (
-          <a
-            href={app.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-6 bg-navy-cta text-white font-medium px-6 py-3 rounded-full hover:bg-navy-hover transition-colors text-sm"
-          >
-            Open App &rarr;
-          </a>
-        )}
+        <p className="app-summary">{app.longDescription}</p>
 
         {app.googleOAuth && (
-          <div className="mt-12 p-6 bg-bg-alt rounded-xl border border-border">
-            <h2 className="font-heading text-navy font-semibold text-lg">
-              Google API Data Usage
-            </h2>
-            <p className="mt-2 text-text-secondary text-sm leading-relaxed">
-              This application uses Google OAuth to authenticate and access the
-              following Google services:
-            </p>
-            <ul className="mt-3 space-y-1">
-              {app.scopes.map((scope) => (
-                <li
-                  key={scope}
-                  className="text-sm text-text-secondary flex items-start gap-2"
-                >
-                  <span className="text-gold mt-0.5">&#9679;</span>
-                  {scope}
-                </li>
-              ))}
+          <div className="scope-block">
+            <h2><span className="g-dot" /> Google API data usage</h2>
+            <p>This application uses Google OAuth to authenticate and access the following Google services:</p>
+            <ul>
+              {app.scopes.map((s) => <li key={s}>{s}</li>)}
             </ul>
-            <p className="mt-4 text-text-secondary text-sm leading-relaxed">
-              Data accessed through Google APIs is used solely for the purposes
-              described above and is not stored beyond the active session or
-              shared with third parties. You can revoke access at any time
-              through your{" "}
-              <a
-                href="https://myaccount.google.com/permissions"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-navy-light hover:text-navy underline"
-              >
-                Google Account settings
-              </a>
-              .
+            <p>
+              Data accessed through Google APIs is used solely for the purposes described above and is not stored beyond the active session or shared with third parties. You can revoke access at any time through your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account settings</a>.
             </p>
-            <p className="mt-2 text-text-secondary text-sm">
-              For full details, see our{" "}
-              <Link
-                href="/privacy"
-                className="text-navy-light hover:text-navy underline"
-              >
-                Privacy Policy
-              </Link>{" "}
-              and{" "}
-              <Link
-                href="/terms"
-                className="text-navy-light hover:text-navy underline"
-              >
-                Terms of Service
-              </Link>
-              .
+            <p style={{ marginTop: 14 }}>
+              For full details, see our <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Service</Link>.
             </p>
+          </div>
+        )}
+
+        {!app.googleOAuth && (
+          <div className="scope-block" style={{ background: "var(--bg-alt)" }}>
+            <h2><span className="g-dot" /> Data handling</h2>
+            <p>This tool operates on data provided by authorized users within our operations and does not connect to third-party Google APIs. For general data handling practices, see our <Link href="/privacy">Privacy Policy</Link>.</p>
           </div>
         )}
       </div>
